@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-family:Comic Sans MS,cursive;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+}
+h1{text-align:center}
+button{
+  font-size:20px;
+  padding:15px 30px;
+  margin:10px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+#yes{background:#ff4d6d;color:white}
+#no{background:#6c757d;color:white}
+#msg{
+  margin-top:20px;
+  color:#7a0019;
+  font-size:18px;
+  text-align:center;
+}
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+<h1>Will you be my Valentine? 💘</h1>
+
+<div>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 😢</button>
+</div>
+
+<div id="msg"></div>
+<canvas id="c"></canvas>
+
+<script>
+let yes=document.getElementById("yes"),
+    no=document.getElementById("no"),
+    msg=document.getElementById("msg"),
+    scale=1,
+    i=0;
+
+const guilt=[
+ "Are you sure? 😭",
+ "That hurt my feelings…",
+ "I stayed up making this 💔",
+ "My mom already knows about you",
+ "I will simply pass away",
+ "Please don’t do this to me",
+ "Think again 🥺"
+];
+
+no.onclick=()=>{
+  scale+=0.3;
+  yes.style.transform=`scale(${scale})`;
+  msg.textContent=guilt[i++%guilt.length];
+  if(scale>5){
+    yes.style.position="fixed";
+    yes.style.top=0;
+    yes.style.left=0;
+    yes.style.width="100vw";
+    yes.style.height="100vh";
+    yes.style.fontSize="50px";
+    yes.textContent="YES 💖💖💖";
+  }
+};
+
+const c=document.getElementById("c"),
+      x=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+let conf=[];
+
+yes.onclick=()=>{
+  msg.textContent="YAY I KNEW IT 💕";
+  for(let i=0;i<250;i++)
+    conf.push({
+      x:Math.random()*c.width,
+      y:Math.random()*-c.height,
+      r:Math.random()*6+4,
+      d:Math.random()*30,
+      color:`hsl(${Math.random()*360},100%,50%)`
+    });
+  (function anim(){
+    x.clearRect(0,0,c.width,c.height);
+    conf.forEach(p=>{
+      x.beginPath();
+      x.fillStyle=p.color;
+      x.arc(p.x,p.y,p.r,0,Math.PI*2);
+      x.fill();
+      p.y+=Math.cos(p.d)+3;
+      p.x+=Math.sin(p.d);
+      if(p.y>c.height) p.y=-10;
+    });
+    requestAnimationFrame(anim);
+  })();
+};
+</script>
+</body>
+</html>
